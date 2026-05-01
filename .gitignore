@@ -1,0 +1,13 @@
+# Ignore the massive dependency folders
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Ignore sensitive password files
+.env
+server/.env
+client/.env
+
+# Ignore build files
+client/dist/
+.DS_Store
