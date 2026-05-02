@@ -9,6 +9,7 @@ import ProfitCalculator from "./ProfitCalculator";
 import ViewAttendance from "./ViewAttendance";
 import ViewResults from "./ViewResults";
 import DownloadNotes from "./DownloadNotes";
+import QnABoard from "./QnABoard"; // Properly imported
 
 const Dashboard = () => {
   const [user, setUser] = useState(null);
@@ -83,12 +84,14 @@ const Dashboard = () => {
               <button onClick={() => setActiveView("results")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "results" ? "bg-cyan-600 text-white shadow-[0_0_15px_rgba(8,145,178,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>Upload Marks</button>
               <button onClick={() => setActiveView("upload")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "upload" ? "bg-purple-600 text-white shadow-[0_0_15px_rgba(147,51,234,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>Resources</button>
               <button onClick={() => setActiveView("financials")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "financials" ? "bg-green-600 text-white shadow-[0_0_15px_rgba(22,163,74,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>Financials</button>
+              <button onClick={() => setActiveView("qna")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "qna" ? "bg-pink-600 text-white shadow-[0_0_15px_rgba(219,39,119,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>Q&A Board</button>
             </>
           ) : (
             <>
               <button onClick={() => setActiveView("student-attendance")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "student-attendance" ? "bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>My Attendance</button>
               <button onClick={() => setActiveView("student-results")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "student-results" ? "bg-cyan-600 text-white shadow-[0_0_15px_rgba(8,145,178,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>My Results</button>
               <button onClick={() => setActiveView("student-notes")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "student-notes" ? "bg-purple-600 text-white shadow-[0_0_15px_rgba(147,51,234,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>Study Materials</button>
+              <button onClick={() => setActiveView("qna")} className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${activeView === "qna" ? "bg-pink-600 text-white shadow-[0_0_15px_rgba(219,39,119,0.4)]" : "bg-[#111827] text-gray-400 border border-gray-800 hover:border-gray-600 hover:text-white"}`}>Q&A Board</button>
             </>
           )}
         </div>
@@ -118,6 +121,14 @@ const Dashboard = () => {
                  <p className="text-gray-500 text-sm">Calculate true net profit.</p>
               </div>
             )}
+            
+            {/* NEW Q&A BOARD CARD */}
+            <div onClick={() => setActiveView("qna")} className="bg-[#111827] p-6 rounded-xl border border-gray-800 hover:border-pink-500/50 transition cursor-pointer group">
+               <div className="w-10 h-10 rounded bg-pink-500/10 text-pink-400 flex items-center justify-center mb-4 group-hover:scale-110 transition"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg></div>
+               <h3 className="text-lg font-bold text-white mb-1">Q&A Board</h3>
+               <p className="text-gray-500 text-sm">Ask and answer questions.</p>
+            </div>
+            
           </div>
         )}
 
@@ -129,6 +140,7 @@ const Dashboard = () => {
         {activeView === "student-attendance" && <ViewAttendance />}
         {activeView === "student-results" && <ViewResults />}
         {activeView === "student-notes" && <DownloadNotes />}
+        {activeView === "qna" && <QnABoard role={user.role} />}
       </div>
     </div>
   );

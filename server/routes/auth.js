@@ -83,6 +83,20 @@ router.post("/login", async (req, res) => {
       },
     };
 
+    // @route   GET /api/auth/tutors
+// @desc    Get all users who are registered as tutors for the Q&A dropdown
+router.get("/tutors", async (req, res) => {
+  try {
+    // Finds all tutors and excludes their passwords for security
+    const User = require("../models/User"); // Ensure your User model is imported at the top
+    const tutors = await User.find({ role: "tutor" }).select("-password");
+    res.json(tutors);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send("Server Error");
+  }
+});
+
     jwt.sign(
       payload,
       "secret_token_key",

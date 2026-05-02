@@ -3,6 +3,7 @@ import Landing from "./pages/Landing"; // <-- Import the new page
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import QnABoard from "./pages/QnABoard";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/qna" element={<QnABoard />} />
       </Routes>
     </Router>
   );

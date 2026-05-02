@@ -15,6 +15,7 @@ app.use("/api/auth", require("./routes/auth"));
 app.use("/api/results", require("./routes/results"));
 app.use("/api/attendance", require("./routes/attendance"));
 app.use("/api/resources", require("./routes/resource"));
+app.use("/api/queries", require("./routes/queries"));
 
 // Test Route
 app.get("/", (req, res) => {
