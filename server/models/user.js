@@ -21,7 +21,7 @@ const UserSchema = new mongoose.Schema({
   },
   phone: {
     type: String,
-    required: true,
+    required: false,
   },
   // We will add more fields later (like parent_id), but this is enough for Login
   createdAt: {
